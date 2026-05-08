@@ -82,10 +82,6 @@ JWT_REFRESH_EXPIRES_IN=7d
 # Frontend origin for CORS
 CLIENT_ORIGIN=http://localhost:5173
 
-# Cloudinary — leave empty to use local storage
-CLOUDINARY_CLOUD_NAME=
-CLOUDINARY_API_KEY=
-CLOUDINARY_API_SECRET=
 
 # File upload
 MAX_FILE_SIZE_MB=5
@@ -154,7 +150,7 @@ Coverage breakdown:
 - **Refresh tokens** are stored as a subdocument array on the User model. Expected session count per user is low (<20), so embedding avoids an extra collection and join.
 - **Token rotation** — every `/auth/refresh` call issues a new refresh token and invalidates the old one. Reuse of a revoked token returns 401.
 - **Done-lock rule** is enforced at the service layer (controller level for both single and bulk operations). Once a task is `done`, it cannot be set back to `pending` or `in_progress`.
-- **Avatar storage** uses local disk (`/uploads/`) by default. Set `CLOUDINARY_*` env vars to switch to Cloudinary.
+- **Avatar storage** uses local disk (`/uploads/`).
 - **Search** uses MongoDB `$regex` on title and description. For production scale, a text index is also defined on the Task model.
 - **Shared task permissions** — shared users can view and update status only. Only the owner can edit title, description, priority, tags, or delete.
 - **Rate limiting** on auth endpoints: 20 requests per 15 minutes per IP (1000 in test mode to allow test runs).
